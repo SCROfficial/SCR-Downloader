@@ -29,7 +29,7 @@ jobs:
           python-version: "3.12"
       - shell: bash
         run: |
-          unzip -o '*.zip'
+          7z x -y '*.zip'
           pip install "yt-dlp[default]" deno imageio-ffmpeg gallery-dl pillow pyinstaller
           DENO=$(python -c "import deno; print(deno.find_deno_bin())")
           pyinstaller --onefile --noconsole --name SCR-Downloader --collect-all yt_dlp_ejs --collect-all imageio_ffmpeg --collect-all gallery_dl --add-binary "$DENO;." windows/scr.py
