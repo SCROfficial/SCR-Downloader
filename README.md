@@ -2,7 +2,7 @@
 A video, audio and photo downloader for Android and Windows.
 
 ## Features
-- Download videos in the available resolutions
+- Download any videos in the available resolutions
 - Convert video audio to MP3 (320kbps)
 - Download photos and HD thumbnails
 - Multiple languages
