@@ -1,8 +1,8 @@
-name: Build APK
+name: Build APK and EXE
 on:
   workflow_dispatch:
 jobs:
-  build:
+  apk:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -13,15 +13,27 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.9"
-      - name: Build
-        run: |
-          ls -la
+      - run: |
           unzip -o '*.zip'
-          f=$(find . -name 'settings.gradle.kts' | head -n 1)
-          if [ -z "$f" ]; then echo "Project not found"; find . -type f; exit 1; fi
-          cd "$(dirname "$f")"
           gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: SCR-Downloader-APK
-          path: "**/build/outputs/apk/debug/*.apk"
+          path: app/build/outputs/apk/debug/*.apk
+  exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - shell: bash
+        run: |
+          unzip -o '*.zip'
+          pip install "yt-dlp[default]" deno imageio-ffmpeg gallery-dl pillow pyinstaller
+          DENO=$(python -c "import deno; print(deno.find_deno_bin())")
+          pyinstaller --onefile --noconsole --name SCR-Downloader --collect-all yt_dlp_ejs --collect-all imageio_ffmpeg --collect-all gallery_dl --add-binary "$DENO;." windows/scr.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SCR-Downloader-EXE
+          path: dist/SCR-Downloader.exe
