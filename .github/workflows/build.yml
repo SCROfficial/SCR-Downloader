@@ -32,7 +32,7 @@ jobs:
           7z x -y '*.zip'
           pip install "yt-dlp[default]" deno imageio-ffmpeg gallery-dl pillow pyinstaller
           DENO=$(python -c "import deno; print(deno.find_deno_bin())")
-          pyinstaller --onefile --noconsole --name SCR-Downloader --collect-all yt_dlp_ejs --collect-all imageio_ffmpeg --collect-all gallery_dl --add-binary "$DENO;." windows/scr.py
+          pyinstaller --onefile --noconsole --icon windows/logo.ico --add-data "windows/logo.ico;." --name SCR-Downloader --collect-all yt_dlp_ejs --collect-all imageio_ffmpeg --collect-all gallery_dl --add-binary "$DENO;." windows/scr.py
       - uses: actions/upload-artifact@v4
         with:
           name: SCR-Downloader-EXE
